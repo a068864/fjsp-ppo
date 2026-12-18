@@ -14,6 +14,36 @@ Supported Python: 3.10–3.13.
 
 ---
 
+## Visual Example: What Is Flexible Job Shop Scheduling?
+
+Imagine running a small workshop with **4 machines** (`Machine 0` to `Machine 3`) and **3 customer orders** (**Jobs** `J0`, `J1`, `J2`), split into **12 individual tasks** (`O0` to `O11`). Every scheduling decision answers two questions: *which machine should do each task*, and *in what order*, so that **all orders finish as early as possible**.
+
+### Step 1: Understand the Rules (`4 × 3`, `seed=42`)
+
+![Example FJSP Problem Structure](assets/fjsp_example_problem.png)
+
+- **Left — Workflow Dependencies (Panel A):** Arrows show which tasks must finish before another task can start:
+  - **Dark solid arrows** are normal step-by-step order inside the same job (e.g., `J0`: `O11 → O8 → O0 → O9`).
+  - **Orange dashed arrows** add extra skip-step order requirements within a job.
+  - **Pink arrows** are **cross-job handoffs** — for example, `J2 · O1` must finish before `J1 · O5` can begin, and `J1 · O5` + `J2 · O10` must both finish before `J2 · O7` can start (like waiting on a shared sub-assembly).
+- **Right — Machine Compatibility & Speeds (Panel B):** Not every machine can perform every task (`×` means incompatible), and compatible machines run at different speeds (e.g., `J0 · O8` takes `9.8` on `Machine 2` but `17.4` on `Machine 0`).
+
+### Step 2: Compare Two Schedules (Gantt Charts)
+
+![Example FJSP Gantt Comparison](assets/fjsp_example_gantt.png)
+
+Each colored rectangle shows when a task runs on a machine (`start → end`). The vertical dashed line marks the **Makespan (`Cmax`)** — the exact time when the very last task finishes:
+
+- **Top — Naive Greedy (`H-ECT`, `53.53`):** Picks whatever task finishes earliest at each moment (`J2 · O6` and `J2 · O10` take `Machine 0` first, pushing `J1 · O5` back to `19.00 → 28.90`). Because `J2 · O7` and `J0 · O9` must wait on `J1 · O5`, machines sit idle and the last task finishes at **`53.53`**.
+- **Bottom — `PPO-MultiScale` (`45.07`, matches Exact MILP Optimum):** Looks ahead across the dependency graph. It schedules `J1 · O5` immediately on `Machine 0` (`8.49 → 18.39`), routes `J2 · O6` to `Machine 2`, and even places `J1 · O2` on a *slower* machine (`Machine 0`, `13.3` instead of `8.0` on `Machine 3`) so `Machine 3` stays free for `J0` and `J2`. Total completion time drops from `53.53` to **`45.07`** (**`15.8%` faster**).
+
+```bash
+# Interactive HTML visualization of the example above (or --stratum S1_balanced .. S5_large_ood)
+python visualize_env.py --n-machines 4 --n-jobs 3 --avg-ops 4 --seed 42 --include-milp --open
+```
+
+---
+
 ## Problem & Schedule Decoding
 
 Each FJSP instance has $N$ operations partitioned into `n_jobs` sequential job chains, optionally augmented with within-job `parallel` edges (`shared_dep_prob`), acyclic `cross_job` DAG edges (`cross_job_dep_prob`), sparse machine eligibility (`min_eligible_machines`, `connection_drop_prob`), and machine-dependent efficiency multipliers $\sim \mathcal{N}(1, \sigma)$ clamped to $[0.5, 1.5]$.
@@ -111,8 +141,11 @@ python train.py --full-scale --seed 42
 # Resume from latest safetensors checkpoint
 python train.py --resume
 
-# Stratified S1-S5 evaluation
+# Held-out S1-S5 evaluation
 python evaluate.py --multi-scale-eval --num-samples 16 --n-episodes 10
+
+# Interactive HTML visualization (Gantt charts, Precedence DAG, Eligibility matrix)
+python visualize_env.py --stratum S1_balanced --episode-idx 0 --num-samples 16 --include-milp --open
 
 # Full baseline comparison (single-size or stratified S1-S5 with CSV/JSON export)
 python compare_baselines.py --multi-scale-eval --n-episodes 10 --num-samples 16 --csv-out results.csv --json-out results.json
@@ -264,4 +297,5 @@ python compare_baselines.py --multi-scale-eval --include-milp --model-path ./che
 - `training/`: `rollout_buffer.py` (`TensorRolloutBuffer` + group-relative hybrid advantages & SLIM), `ppo_trainer.py` (`PPOTrainer`), `multi_scale_eval.py` (stratified `S1–S5` evaluator), `checkpoints.py` (atomic `safetensors` + JSON), `evaluate.py` (batched Best-of-$K$ + baseline evaluators), `benchmark.py`, `make_env.py`, `eval_cli.py`.
 - `heuristics/`: `dispatch_rules.py` (15 vectorized classic FJSP rules).
 - `solvers/`: `milp.py` (HiGHS via `scipy.optimize` exact solver + `validate_milp_schedule`), `lp_rounding.py`, `list_scheduler.py`.
+- `visualize_env.py`: Standalone HTML visualizer exporting generated FJSP DAGs, eligibility matrices, and solved Gantt schedules.
 - `tests/`: Unit, parity, invariant, and CLI smoke tests (`python -m pytest -q`).
