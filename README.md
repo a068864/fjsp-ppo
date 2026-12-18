@@ -215,6 +215,47 @@ python compare_baselines.py --multi-scale-eval --model-path ./checkpoints/best_m
 
 ---
 
+## Multi-Stratum MILP Optimality Gap (`S1–S5`)
+
+We evaluated all `50` held-out `S1–S5` instances (`10` episodes per stratum) against the tightened HiGHS MILP solver (`solvers/milp.py`, `30.0 s` per-instance time limit) and `PPO-MultiScale` (`./checkpoints/best_model.safetensors`, AMD Radeon RX 9070 XT).
+
+- **Exact Optimality (`S1_balanced`, `S2_dag`):** HiGHS proved global optimality (`OPT = LB`) on all `10/10` instances in both `S1_balanced` (`52.94 ms/ep`) and `S2_dag` (`7.65 s/ep`).
+- **Dual-LB Gap Upper Bound (`S3_congested`, `S4_sparse`, `S5_large_ood`):** On larger/congested regimes (`N=160–400`), HiGHS hit the `30.0 s` `TimeLimit` on `10/10` instances per stratum. We report **Opt Gap (vs. MILP Dual LB)** $= \max(0, (C_{\max} - \mathrm{LB})/\mathrm{LB})$, which equals the exact optimality gap whenever `OPT` is proven and provides a sound upper bound on true optimality gap otherwise.
+
+| Stratum (`OPT` Proven) | Mean `LB` | Method | Mean `Cmax` | Med `Cmax` | Opt Gap (vs. `LB`) | Med Opt Gap | Exact `OPT%` | `ms/ep` | Speedup |
+| --- | ---: | --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `S1_balanced` (`10/10`) | `65.67` | **HiGHS MILP (`30s`)** | `65.67` | `63.86` | `+0.00%` | `+0.00%` | `100.0%` | `52.94` | $1.0\times$ |
+| | `65.67` | **PPO-MultiScale (`K=16`)** | **`65.89`** | **`64.94`** | **`+0.34%`** | **`+0.00%`** | **`90.0%`** | `107.05` | $0.5\times$ |
+| | `65.67` | **PPO-MultiScale (`K=1`)** | `66.33` | `66.77` | `+1.02%` | `+0.00%` | `70.0%` | `231.06` | $0.2\times$ |
+| | `65.67` | **H-CP / H-CR_ECT / H-ECT** | `66.37 / 67.82 / 74.09` | — | `+1.12% / +3.34% / +12.99%` | — | `60% / 30% / 0%` | `3.2–5.6` | $9.5\text{–}16.4\times$ |
+| `S2_dag` (`10/10`) | `112.91` | **HiGHS MILP (`30s`)** | `112.91` | `108.73` | `+0.00%` | `+0.00%` | `100.0%` | `7,649.37` | $1.0\times$ |
+| | `112.91` | **PPO-MultiScale (`K=16`)** | **`112.91`** | **`108.73`** | **`+0.00%`** | **`+0.00%`** | **`100.0%`** | `614.35` | **$12.5\times$** |
+| | `112.91` | **PPO-MultiScale (`K=1`)** | `113.00` | `108.73` | `+0.10%` | `+0.00%` | `60.0%` | `179.09` | **$42.7\times$** |
+| | `112.91` | **H-CP / H-CR_ECT / H-ECT** | `112.92 / 113.28 / 118.21` | — | `+0.02% / +0.37% / +5.05%` | — | `90% / 60% / 0%` | `33.0–34.5` | $222\text{–}232\times$ |
+| `S3_congested` (`0/10`) | `890.73` | **PPO-MultiScale (`K=16`)** | **`941.13`** | **`944.33`** | **`+5.68%`** | **`+5.57%`** | `n/a` | `2,018.00` | **$15.0\times$** |
+| | `890.73` | **PPO-MultiScale (`K=1`)** | **`941.13`** | **`944.33`** | **`+5.68%`** | **`+5.57%`** | `n/a` | `374.29` | **$80.9\times$** |
+| | `890.73` | **HiGHS MILP (`30s`)** | `1051.92` | `1055.77` | `+18.11%` | `+18.92%` | `n/a` | `30,263.25` | $1.0\times$ |
+| | `890.73` | **H-CR_ECT / H-CP / H-ECT** | `1026.88 / 1054.81 / 1342.98` | — | `+15.30% / +18.41% / +50.80%` | — | `n/a` | `74.7–83.0` | $365\text{–}405\times$ |
+| `S4_sparse` (`0/10`) | `148.12` | **PPO-MultiScale (`K=16`)** | **`160.41`** | **`156.38`** | **`+8.86%`** | **`+6.17%`** | `n/a` | `860.38` | **$34.9\times$** |
+| | `148.12` | **PPO-MultiScale (`K=1`)** | `164.24` | `156.50` | `+11.37%` | `+10.28%` | `n/a` | `249.49` | **$120.3\times$** |
+| | `148.12` | **HiGHS MILP (`30s`)** | `177.90` | `175.62` | `+20.61%` | `+20.04%` | `n/a` | `30,017.17` | $1.0\times$ |
+| | `148.12` | **H-CR_ECT / H-CP / H-ECT** | `172.02 / 175.40 / 223.92` | — | `+17.01% / +18.97% / +52.13%` | — | `n/a` | `46.6–54.1` | $555\text{–}644\times$ |
+| `S5_large_ood` (`0/10`) | `143.76` | **PPO-MultiScale (`K=16`)** | **`162.46`** | **`161.35`** | **`+13.21%`** | **`+14.73%`** | `n/a` | `4,371.13` | **$7.0\times$** |
+| | `143.76` | **PPO-MultiScale (`K=1`)** | `162.97` | `161.35` | `+13.58%` | `+14.88%` | `n/a` | `612.47` | **$50.1\times$** |
+| | `143.76` | **HiGHS MILP (`30s`)** | `201.71` | `198.63` | `+40.19%` | `+39.59%` | `n/a` | `30,682.15` | $1.0\times$ |
+| | `143.76` | **H-CP / H-CR_ECT / H-ECT** | `173.62 / 175.58 / 242.29` | — | `+21.06% / +22.44% / +68.85%` | — | `n/a` | `258.1–267.6` | $115\text{–}119\times$ |
+
+- **Cross-strata Mean Opt Gap (vs. MILP Dual LB):** **`PPO-K16` `+5.62%`** and **`PPO-K1` `+6.35%`**, ahead of `H-CR_ECT` (`+11.69%`), `H-CP` (`+11.92%`), `30s` HiGHS MILP (`+15.78%`), and `H-ECT` (`+37.96%`).
+- **Exact optimality on tractable regimes (`S1–S2`):** `PPO-MultiScale (K=16)` matches proven `OPT` on **`90.0%`** of `S1_balanced` (`+0.34%` gap) and **`100.0%`** of `S2_dag` (`+0.00%` gap, `12.5×` faster than MILP).
+- **Large gains over `30s` MILP on hard regimes (`S3–S5`):** On congested, sparse, and OOD horizons where MILP cannot close the gap in `30s`, `PPO-K16` beats the `30s` MILP incumbent by **`-10.5%`** on `S3_congested` (`941.13` vs. `1051.92`), **`-9.8%`** on `S4_sparse` (`160.41` vs. `177.90`), and **`-19.5%`** on `S5_large_ood` (`162.46` vs. `201.71`) at **`7×–120×` speedup**.
+
+```bash
+# Reproduce all-strata S1-S5 MILP optimality gap benchmark (30s HiGHS limit per instance)
+python compare_baselines.py --multi-scale-eval --include-milp --model-path ./checkpoints/best_model.safetensors --device cuda --n-episodes 10 --num-samples 16 --time-limit 30 --csv-out results/gpu_multiscale_s1_s5_milp.csv --json-out results/gpu_multiscale_s1_s5_milp.json
+```
+
+---
+
 ## Project Structure
 
 - `config.py`: Central dataclasses (`EnvConfig`, `ModelConfig`, `PPOConfig`, `TrainConfig`, `EvalConfig`, `DEFAULT_MULTI_SCALE_BUCKETS`).

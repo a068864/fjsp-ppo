@@ -1,0 +1,393 @@
+{
+  "num_samples": [
+    1,
+    16
+  ],
+  "stratified_geomean_cmax": {
+    "1": 179.97161622824905,
+    "16": 178.74376890019317
+  },
+  "all_feasible": true,
+  "strata": [
+    {
+      "name": "S1_balanced",
+      "n_episodes": 10,
+      "n_machines": 6,
+      "n_jobs": 6,
+      "n_operations_mean": 24.0,
+      "methods": {
+        "MILP": {
+          "method": "MILP",
+          "mean_makespan": 65.67129052012997,
+          "median_makespan": 63.85924763309515,
+          "success_rate": 1.0,
+          "ms_per_ep": 52.938669999991816,
+          "mean_opt_gap_pct": 0.0,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 100.0,
+          "speedup_vs_milp": 1.0
+        },
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 66.32849157675203,
+          "median_makespan": 66.77255483479854,
+          "success_rate": 1.0,
+          "ms_per_ep": 231.06043999999883,
+          "mean_opt_gap_pct": 1.0218294649440876,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 70.0,
+          "speedup_vs_milp": 0.22911178564358348
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 65.8864442573121,
+          "median_makespan": 64.93501631900585,
+          "success_rate": 1.0,
+          "ms_per_ep": 107.04837000000111,
+          "mean_opt_gap_pct": 0.33845837233482773,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 90.0,
+          "speedup_vs_milp": 0.49453036977574966
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 66.37396047734642,
+          "median_makespan": 67.08390906153298,
+          "success_rate": 1.0,
+          "ms_per_ep": 5.589539999999715,
+          "mean_opt_gap_pct": 1.1157701932879363,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 60.0,
+          "speedup_vs_milp": 9.471024449238133
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 67.82328005093814,
+          "median_makespan": 68.6713490553445,
+          "success_rate": 1.0,
+          "ms_per_ep": 3.2365200000015193,
+          "mean_opt_gap_pct": 3.338415327039512,
+          "median_opt_gap_pct": 3.553160788020138,
+          "exact_opt_pct": 30.0,
+          "speedup_vs_milp": 16.3566639476867
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 74.08872612411203,
+          "median_makespan": 73.35759485327415,
+          "success_rate": 1.0,
+          "ms_per_ep": 3.3813000000009197,
+          "mean_opt_gap_pct": 12.985508881272173,
+          "median_opt_gap_pct": 10.527399754298356,
+          "exact_opt_pct": 0.0,
+          "speedup_vs_milp": 15.656306745919444
+        }
+      },
+      "milp_mean_lb": 65.67129052012997,
+      "milp_n_optimal": 10,
+      "milp_time_limit_s": 30.0
+    },
+    {
+      "name": "S2_dag",
+      "n_episodes": 10,
+      "n_machines": 25,
+      "n_jobs": 15,
+      "n_operations_mean": 120.0,
+      "methods": {
+        "MILP": {
+          "method": "MILP",
+          "mean_makespan": 112.90565810940078,
+          "median_makespan": 108.72735887058624,
+          "success_rate": 1.0,
+          "ms_per_ep": 7649.368589999983,
+          "mean_opt_gap_pct": 0.0,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 100.0,
+          "speedup_vs_milp": 1.0
+        },
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 112.99986577176415,
+          "median_makespan": 108.72735887058624,
+          "success_rate": 1.0,
+          "ms_per_ep": 179.08878000000072,
+          "mean_opt_gap_pct": 0.0961571016351009,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 60.0,
+          "speedup_vs_milp": 42.71271818368494
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 112.90695029325919,
+          "median_makespan": 108.72735887058624,
+          "success_rate": 1.0,
+          "ms_per_ep": 614.3547999999953,
+          "mean_opt_gap_pct": 0.000873024189429078,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 100.0,
+          "speedup_vs_milp": 12.451060185417354
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 112.92396668229844,
+          "median_makespan": 108.72735887058624,
+          "success_rate": 1.0,
+          "ms_per_ep": 34.46255000000065,
+          "mean_opt_gap_pct": 0.020261598428973814,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 90.0,
+          "speedup_vs_milp": 221.96176980518968
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 113.2767232767429,
+          "median_makespan": 109.19282084489575,
+          "success_rate": 1.0,
+          "ms_per_ep": 33.03391000000033,
+          "mean_opt_gap_pct": 0.3730091039424056,
+          "median_opt_gap_pct": 0.0,
+          "exact_opt_pct": 60.0,
+          "speedup_vs_milp": 231.56110160740602
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 118.2131695659451,
+          "median_makespan": 115.422671105244,
+          "success_rate": 1.0,
+          "ms_per_ep": 33.834009999998216,
+          "mean_opt_gap_pct": 5.052238187510508,
+          "median_opt_gap_pct": 5.1028553791405535,
+          "exact_opt_pct": 0.0,
+          "speedup_vs_milp": 226.08519031590953
+        }
+      },
+      "milp_mean_lb": 112.90565810940078,
+      "milp_n_optimal": 10,
+      "milp_time_limit_s": 30.0
+    },
+    {
+      "name": "S3_congested",
+      "n_episodes": 10,
+      "n_machines": 10,
+      "n_jobs": 30,
+      "n_operations_mean": 240.0,
+      "methods": {
+        "MILP": {
+          "method": "MILP",
+          "mean_makespan": 1051.923604412444,
+          "median_makespan": 1055.7726382342244,
+          "success_rate": 1.0,
+          "ms_per_ep": 30263.254959999984,
+          "mean_opt_gap_pct": 18.11170818172949,
+          "median_opt_gap_pct": 18.920252156360824,
+          "speedup_vs_milp": 1.0
+        },
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 941.1251247299149,
+          "median_makespan": 944.3271667653942,
+          "success_rate": 1.0,
+          "ms_per_ep": 374.28803000000244,
+          "mean_opt_gap_pct": 5.680032973516966,
+          "median_opt_gap_pct": 5.569929434000295,
+          "speedup_vs_milp": 80.8555244473081
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 941.1251247299149,
+          "median_makespan": 944.3271667653942,
+          "success_rate": 1.0,
+          "ms_per_ep": 2017.9957099999913,
+          "mean_opt_gap_pct": 5.680032973516966,
+          "median_opt_gap_pct": 5.569929434000295,
+          "speedup_vs_milp": 14.996689442912698
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 1054.8061442374492,
+          "median_makespan": 1055.2296410385702,
+          "success_rate": 1.0,
+          "ms_per_ep": 74.6515200000033,
+          "mean_opt_gap_pct": 18.411868760382415,
+          "median_opt_gap_pct": 18.209422659230043,
+          "speedup_vs_milp": 405.39368736227533
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 1026.881281722686,
+          "median_makespan": 1028.4452798040666,
+          "success_rate": 1.0,
+          "ms_per_ep": 82.97615999999834,
+          "mean_opt_gap_pct": 15.301259204137327,
+          "median_opt_gap_pct": 14.686578695308937,
+          "speedup_vs_milp": 364.7222884259839
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 1342.9781558804164,
+          "median_makespan": 1334.4443010245054,
+          "success_rate": 1.0,
+          "ms_per_ep": 76.17602999999917,
+          "mean_opt_gap_pct": 50.7970667422195,
+          "median_opt_gap_pct": 47.89642597797871,
+          "speedup_vs_milp": 397.28054822495096
+        }
+      },
+      "milp_mean_lb": 890.7268466001502,
+      "milp_n_optimal": 0,
+      "milp_time_limit_s": 30.0
+    },
+    {
+      "name": "S4_sparse",
+      "n_episodes": 10,
+      "n_machines": 15,
+      "n_jobs": 20,
+      "n_operations_mean": 160.0,
+      "methods": {
+        "MILP": {
+          "method": "MILP",
+          "mean_makespan": 177.90082355505308,
+          "median_makespan": 175.61692298527225,
+          "success_rate": 1.0,
+          "ms_per_ep": 30017.16988999998,
+          "mean_opt_gap_pct": 20.60939166859881,
+          "median_opt_gap_pct": 20.042458460759192,
+          "speedup_vs_milp": 1.0
+        },
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 164.23846365308745,
+          "median_makespan": 156.5047075120637,
+          "success_rate": 1.0,
+          "ms_per_ep": 249.4922899999949,
+          "mean_opt_gap_pct": 11.372397100790261,
+          "median_opt_gap_pct": 10.28255696900282,
+          "speedup_vs_milp": 120.31301604550822
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 160.4111953743758,
+          "median_makespan": 156.3826821247356,
+          "success_rate": 1.0,
+          "ms_per_ep": 860.3815700000041,
+          "mean_opt_gap_pct": 8.858109721470512,
+          "median_opt_gap_pct": 6.166111731861406,
+          "speedup_vs_milp": 34.88820650818896
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 175.39649104255037,
+          "median_makespan": 172.21881584481906,
+          "success_rate": 1.0,
+          "ms_per_ep": 54.12914999999998,
+          "mean_opt_gap_pct": 18.972760017028207,
+          "median_opt_gap_pct": 17.154969301870025,
+          "speedup_vs_milp": 554.5472243698633
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 172.02436033081977,
+          "median_makespan": 167.55704355240502,
+          "success_rate": 1.0,
+          "ms_per_ep": 47.05651000000444,
+          "mean_opt_gap_pct": 17.01183489901564,
+          "median_opt_gap_pct": 12.075293044820945,
+          "speedup_vs_milp": 637.8962207353914
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 223.92146768669,
+          "median_makespan": 227.19460638157423,
+          "success_rate": 1.0,
+          "ms_per_ep": 46.61820999999691,
+          "mean_opt_gap_pct": 52.12745362197363,
+          "median_opt_gap_pct": 53.500864490592264,
+          "speedup_vs_milp": 643.8936606532505
+        }
+      },
+      "milp_mean_lb": 148.11950296138818,
+      "milp_n_optimal": 0,
+      "milp_time_limit_s": 30.0
+    },
+    {
+      "name": "S5_large_ood",
+      "n_episodes": 10,
+      "n_machines": 20,
+      "n_jobs": 40,
+      "n_operations_mean": 400.0,
+      "methods": {
+        "MILP": {
+          "method": "MILP",
+          "mean_makespan": 201.7055587956093,
+          "median_makespan": 198.62863751509866,
+          "success_rate": 1.0,
+          "ms_per_ep": 30682.148860000005,
+          "mean_opt_gap_pct": 40.19470969660985,
+          "median_opt_gap_pct": 39.58817248203658,
+          "speedup_vs_milp": 1.0
+        },
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 162.97455138549097,
+          "median_makespan": 161.34987961975884,
+          "success_rate": 1.0,
+          "ms_per_ep": 612.4745800000028,
+          "mean_opt_gap_pct": 13.577495812156894,
+          "median_opt_gap_pct": 14.88100368906476,
+          "speedup_vs_milp": 50.0953833218676
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 162.46348496920533,
+          "median_makespan": 161.34987961975884,
+          "success_rate": 1.0,
+          "ms_per_ep": 4371.132999999992,
+          "mean_opt_gap_pct": 13.209268969772902,
+          "median_opt_gap_pct": 14.725459792745848,
+          "speedup_vs_milp": 7.0192668262439195
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 173.62404346489234,
+          "median_makespan": 173.9333500288455,
+          "success_rate": 1.0,
+          "ms_per_ep": 267.6388799999984,
+          "mean_opt_gap_pct": 21.059242058947568,
+          "median_opt_gap_pct": 22.77724965306248,
+          "speedup_vs_milp": 114.64010333625738
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 175.57926544020236,
+          "median_makespan": 176.47634655213585,
+          "success_rate": 1.0,
+          "ms_per_ep": 258.06201999999985,
+          "mean_opt_gap_pct": 22.436273998993954,
+          "median_opt_gap_pct": 24.450635897783805,
+          "speedup_vs_milp": 118.89447683932731
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 242.28701643008986,
+          "median_makespan": 244.13900512081372,
+          "success_rate": 1.0,
+          "ms_per_ep": 263.660729999998,
+          "mean_opt_gap_pct": 68.8483256264357,
+          "median_opt_gap_pct": 68.21323747961554,
+          "speedup_vs_milp": 116.36980926207796
+        }
+      },
+      "milp_mean_lb": 143.7649885828918,
+      "milp_n_optimal": 0,
+      "milp_time_limit_s": 30.0
+    }
+  ],
+  "mean_opt_gap_by_method": {
+    "MILP": 15.78316190938763,
+    "PPO-K1": 6.349582490608662,
+    "PPO-K16": 5.617348612256928,
+    "H-CP": 11.91598052561502,
+    "H-CR_ECT": 11.692158506625768,
+    "H-ECT": 37.9621186118823
+  }
+}
