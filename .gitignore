@@ -1,0 +1,44 @@
+# Python
+__pycache__/
+*.py[cod]
+*.egg-info/
+.pytest_cache/
+.mypy_cache/
+.ruff_cache/
+
+# Virtual envs
+.venv/
+venv/
+env/
+.worktrees/
+
+# Secrets / local overrides
+.env
+.env.*
+!.env.example
+credentials.json
+*.pem
+
+# Local inspect / vendor copies
+.sb3_inspect/
+
+# Other local run artifacts
+experiments/
+logs/
+checkpoints/*
+!checkpoints/best_model.safetensors
+!checkpoints/best_model.safetensors.meta.json
+
+# Local Colab helper (kept untracked)
+colab_train.ipynb
+
+# Brainstorm / superpowers session artifacts
+.superpowers/
+*.plan.md
+
+# IDE / OS
+.idea/
+.vscode/
+*.swp
+.DS_Store
+Thumbs.db

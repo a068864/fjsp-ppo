@@ -1,0 +1,233 @@
+{
+  "num_samples": [
+    1,
+    16
+  ],
+  "stratified_geomean_cmax": {
+    "1": 179.97161622824905,
+    "16": 178.74376890019317
+  },
+  "all_feasible": true,
+  "strata": [
+    {
+      "name": "S1_balanced",
+      "n_episodes": 10,
+      "n_machines": 6,
+      "n_jobs": 6,
+      "n_operations_mean": 24.0,
+      "methods": {
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 66.32849157675203,
+          "median_makespan": 66.77255483479854,
+          "success_rate": 1.0,
+          "ms_per_ep": 210.19426999991992
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 65.8864442573121,
+          "median_makespan": 64.93501631900585,
+          "success_rate": 1.0,
+          "ms_per_ep": 73.49588999986736
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 66.37396047734642,
+          "median_makespan": 67.08390906153298,
+          "success_rate": 1.0,
+          "ms_per_ep": 3.396229999998468
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 67.82328005093814,
+          "median_makespan": 68.6713490553445,
+          "success_rate": 1.0,
+          "ms_per_ep": 3.1763799999680487
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 74.08872612411203,
+          "median_makespan": 73.35759485327415,
+          "success_rate": 1.0,
+          "ms_per_ep": 3.746789999968314
+        }
+      }
+    },
+    {
+      "name": "S2_dag",
+      "n_episodes": 10,
+      "n_machines": 25,
+      "n_jobs": 15,
+      "n_operations_mean": 120.0,
+      "methods": {
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 112.99986577176415,
+          "median_makespan": 108.72735887058624,
+          "success_rate": 1.0,
+          "ms_per_ep": 124.25234999991517
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 112.90695029325919,
+          "median_makespan": 108.72735887058624,
+          "success_rate": 1.0,
+          "ms_per_ep": 498.24830000015936
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 112.92396668229844,
+          "median_makespan": 108.72735887058624,
+          "success_rate": 1.0,
+          "ms_per_ep": 29.462379999858967
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 113.2767232767429,
+          "median_makespan": 109.19282084489575,
+          "success_rate": 1.0,
+          "ms_per_ep": 27.398360000006505
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 118.2131695659451,
+          "median_makespan": 115.422671105244,
+          "success_rate": 1.0,
+          "ms_per_ep": 28.920430000107444
+        }
+      }
+    },
+    {
+      "name": "S3_congested",
+      "n_episodes": 10,
+      "n_machines": 10,
+      "n_jobs": 30,
+      "n_operations_mean": 240.0,
+      "methods": {
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 941.1251247299149,
+          "median_makespan": 944.3271667653942,
+          "success_rate": 1.0,
+          "ms_per_ep": 254.87998000007795
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 941.1251247299149,
+          "median_makespan": 944.3271667653942,
+          "success_rate": 1.0,
+          "ms_per_ep": 1922.9376500001308
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 1054.8061442374492,
+          "median_makespan": 1055.2296410385702,
+          "success_rate": 1.0,
+          "ms_per_ep": 60.652179999851796
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 1026.881281722686,
+          "median_makespan": 1028.4452798040666,
+          "success_rate": 1.0,
+          "ms_per_ep": 67.78480999983003
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 1342.9781558804164,
+          "median_makespan": 1334.4443010245054,
+          "success_rate": 1.0,
+          "ms_per_ep": 63.7398500000927
+        }
+      }
+    },
+    {
+      "name": "S4_sparse",
+      "n_episodes": 10,
+      "n_machines": 15,
+      "n_jobs": 20,
+      "n_operations_mean": 160.0,
+      "methods": {
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 164.23846365308745,
+          "median_makespan": 156.5047075120637,
+          "success_rate": 1.0,
+          "ms_per_ep": 219.28711000000476
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 160.4111953743758,
+          "median_makespan": 156.3826821247356,
+          "success_rate": 1.0,
+          "ms_per_ep": 844.5835099999385
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 175.39649104255037,
+          "median_makespan": 172.21881584481906,
+          "success_rate": 1.0,
+          "ms_per_ep": 43.61626999998407
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 172.02436033081977,
+          "median_makespan": 167.55704355240502,
+          "success_rate": 1.0,
+          "ms_per_ep": 40.86153000007471
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 223.92146768669,
+          "median_makespan": 227.19460638157423,
+          "success_rate": 1.0,
+          "ms_per_ep": 36.347530000057304
+        }
+      }
+    },
+    {
+      "name": "S5_large_ood",
+      "n_episodes": 10,
+      "n_machines": 20,
+      "n_jobs": 40,
+      "n_operations_mean": 400.0,
+      "methods": {
+        "PPO-K1": {
+          "method": "PPO-K1",
+          "mean_makespan": 162.97455138549097,
+          "median_makespan": 161.34987961975884,
+          "success_rate": 1.0,
+          "ms_per_ep": 610.1823699998931
+        },
+        "PPO-K16": {
+          "method": "PPO-K16",
+          "mean_makespan": 162.46348496920533,
+          "median_makespan": 161.34987961975884,
+          "success_rate": 1.0,
+          "ms_per_ep": 4334.867550000126
+        },
+        "H-CP": {
+          "method": "H-CP",
+          "mean_makespan": 173.62404346489234,
+          "median_makespan": 173.9333500288455,
+          "success_rate": 1.0,
+          "ms_per_ep": 252.90511999992304
+        },
+        "H-CR_ECT": {
+          "method": "H-CR_ECT",
+          "mean_makespan": 175.57926544020236,
+          "median_makespan": 176.47634655213585,
+          "success_rate": 1.0,
+          "ms_per_ep": 236.8512200000623
+        },
+        "H-ECT": {
+          "method": "H-ECT",
+          "mean_makespan": 242.28701643008986,
+          "median_makespan": 244.13900512081372,
+          "success_rate": 1.0,
+          "ms_per_ep": 242.63730000002397
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,21 @@
+# FJSP PPO dependencies
+# Supported Python: 3.10–3.13
+#
+# Install PyTorch first for your platform, then the rest.
+# Example (CUDA 12.6, Torch 2.10+):
+#   pip install torch torchvision --index-url https://download.pytorch.org/whl/cu126
+# Example (macOS / Apple Metal MPS — default macOS wheel):
+#   pip install torch torchvision
+# Example (CPU):
+#   pip install torch --index-url https://download.pytorch.org/whl/cpu
+
+torch>=2.5.0
+safetensors>=0.4.0
+tensorboard>=2.14.0,<2.20.0
+standard-imghdr>=3.13.0; python_version>="3.13"
+setuptools>=65,<81
+
+numpy>=2.0.0,<3.0.0
+scipy>=1.14.0,<2.0.0
+PyYAML>=6.0,<7.0
+tqdm>=4.65.0,<5.0.0

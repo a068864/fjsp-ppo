@@ -1,0 +1,3 @@
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+norecursedirs = ["fjsp_ppo-main", ".git", ".venv", "__pycache__"]
