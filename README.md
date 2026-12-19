@@ -289,13 +289,36 @@ python compare_baselines.py --multi-scale-eval --include-milp --model-path ./che
 
 ---
 
+## Dynamic Machine Benchmark (`S1–S5`)
+
+We evaluate the frozen static `PPO-MultiScale` checkpoint zero-shot under unanticipated machine dropouts, joins, and temporary outages via piecewise-static rolling commitment (`envs/dynamic_epoch.py`, `eval_dynamic.py`, `PREEMPT_RESTART`). All `2,500` schedules (`10` episodes × `5` strata × `5` regimes × `10` methods; `DEFAULT_STRATA` seeds `2,100,000–2,500,000+`, `PPO` on RX 9070 XT, rules on CPU) pass the independent trace verifier `verify_dynamic_schedule`. Epoch-local `+1opt` and `LP-Rounding` are skipped because `FJSPInstance` assumes `t=0` idle shop floors.
+
+| Regime | `PPO-Bo16` | `PPO-Greedy` | `CR_ECT` | `CP` | `FIFO` | `MWKR` | `ECT` | `PPO-Bo16` vs. Best Rule |
+| --- | ---: | ---: | ---: | ---: | ---: | ---: | ---: | ---: |
+| `static_control` | **`178.85`** | `179.97` | `188.55` | `188.94` | `205.65` | `209.13` | `229.61` | **`-5.14%`** |
+| `perm_dropout` | **`192.07`** | `194.11` | `202.18` | `204.55` | `219.42` | `225.79` | `243.48` | **`-5.00%`** |
+| `unanticipated_join` | **`173.29`** | `174.42` | `181.04` | `181.28` | `198.00` | `200.15` | `221.77` | **`-4.28%`** |
+| `temp_outage` | **`197.34`** | `197.64` | `205.72` | `205.47` | `223.05` | `221.13` | `245.08` | **`-3.96%`** |
+| `mixed_churn` | **`193.12`** | `194.98` | `200.51` | `202.86` | `217.21` | `221.82` | `237.56` | **`-3.69%`** |
+| **Overall (`25` cells)** | **`186.70`** | `187.99` | `195.38` | `196.37` | `212.46` | `215.39` | `235.33` | **`-4.44%`** |
+
+Values report stratified geometric mean $C_{\max}$ across `S1–S5` (`Random` = `346.89` overall). `PPO` wins **`21/25`** `(stratum × regime)` cells (`18` `PPO-Bo16`, `3` `PPO-Greedy`, `4` `CP` on `S1`/`S2` by `0.01%–0.20%`) and **`15/15`** cells across `S3–S5`, beating the best heuristic by `-7.83%` to `-8.75%` on `S3_congested`, `-0.15%` to `-7.29%` on `S4_sparse`, and `-5.27%` to `-7.60%` zero-shot on `S5_large_ood`.
+
+```bash
+# Reproduce S1-S5 dynamic machine benchmark (results saved to results/dynamic_s1_s5_n10.{json,csv})
+python eval_dynamic.py --multi-scale-eval --n-episodes 10 --num-samples 16 --device cuda --rules CP CR_ECT MWKR EST_GAP ECT MOR FIFO --json-out results/dynamic_s1_s5_n10.json --csv-out results/dynamic_s1_s5_n10.csv
+```
+
+---
+
 ## Project Structure
 
 - `config.py`: Central dataclasses (`EnvConfig`, `ModelConfig`, `PPOConfig`, `TrainConfig`, `EvalConfig`, `DEFAULT_MULTI_SCALE_BUCKETS`).
-- `envs/`: `instance_gen.py` (deterministic RNG, `dist_pmin` & `o2o_rel_id`, async `InstancePrefetcher`), `batched_fjsp_env.py` (`BatchedFJSPEnv` + vectorized gap insertion & frontier-relative state).
+- `envs/`: `instance_gen.py` (deterministic RNG, `dist_pmin` & `o2o_rel_id`, async `InstancePrefetcher`), `batched_fjsp_env.py` (`BatchedFJSPEnv` + vectorized gap insertion & frontier-relative state), `dynamic_epoch.py` (eval-only rolling-epoch dynamic machine harness & independent trace verifier).
 - `models/`: `encoder.py` (decoupled `DisjunctiveGraphTransformer`), `actor_critic.py` (`FJSPActorCritic` + `PopArtValueNorm`).
 - `training/`: `rollout_buffer.py` (`TensorRolloutBuffer` + group-relative hybrid advantages & SLIM), `ppo_trainer.py` (`PPOTrainer`), `multi_scale_eval.py` (stratified `S1–S5` evaluator), `checkpoints.py` (atomic `safetensors` + JSON), `evaluate.py` (batched Best-of-$K$ + baseline evaluators), `benchmark.py`, `make_env.py`, `eval_cli.py`.
 - `heuristics/`: `dispatch_rules.py` (15 vectorized classic FJSP rules).
 - `solvers/`: `milp.py` (HiGHS via `scipy.optimize` exact solver + `validate_milp_schedule`), `lp_rounding.py`, `list_scheduler.py`.
+- `eval_dynamic.py`: Eval-only dynamic machine benchmark CLI (`static_control`, `perm_dropout`, `unanticipated_join`, `temp_outage`, `mixed_churn`).
 - `visualize_env.py`: Standalone HTML visualizer exporting generated FJSP DAGs, eligibility matrices, and solved Gantt schedules.
-- `tests/`: Unit, parity, invariant, and CLI smoke tests (`python -m pytest -q`).
+- `tests/`: Unit, parity, invariant, dynamic-eval (`test_dynamic_eval.py`), and CLI smoke tests (`python -m pytest -q`).
